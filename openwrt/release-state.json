@@ -1,20 +1,21 @@
 {
-  "version": "0.1.20",
-  "tag": "openwrt-v0.1.20",
+  "version": "0.1.21",
+  "tag": "openwrt-v0.1.21",
   "sourceRepository": "Ktoto59/obhod-source",
-  "sourceCommit": "b104edd0880331c5d0439510660ba5cc352ad8e2",
-  "sourceTag": "openwrt-v0.1.20",
-  "sourceArchive": "obhod-openwrt-0.1.20-source.tar.gz",
-  "sourceArchiveSha256": "012a5e0625a39e9a3fa9c9bfbc3fc6ad30b02f225012a05176a84f2543b3c767",
+  "sourceCommit": "38ad3ebac5f4ff4c64132a40ea382a6371886528",
+  "sourceTag": "openwrt-v0.1.21",
+  "sourceArchive": "obhod-openwrt-0.1.21-source.tar.gz",
+  "sourceArchiveSha256": "7e9d34cb8711d0e927dc50a0a99fc0fb18df1240f6a5ee9b89c0594f629c47fc",
+  "baseRelease": "openwrt-experimental-v0.1.20-r13",
+  "bundleSha256": "5e19e93942bf138730afe47e9e1c33c77a54ec4ad0ed041c09b27c9016b6e43b",
+  "bundleUrl": "https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/867137060",
   "compatibleCoreVersion": "1.13.21-obhod.5",
   "networkCoreChanged": false,
-  "preparedAt": "2026-11-07T08:48:14.861457+00:00",
   "packageFormats": [
     "apk-v3",
     "ipk"
   ],
   "architecture": "all/noarch",
-  "status": "published-and-verified",
-  "releaseUrl": "https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.20",
-  "publicArtifactsVerified": 23
+  "preparedAt": "2026-12-11T20:33:34.6525038Z",
+  "status": "prepared"
 }
