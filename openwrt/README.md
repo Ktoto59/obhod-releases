@@ -38,7 +38,7 @@ wget -O /tmp/obhod-install.sh https://raw.githubusercontent.com/Ktoto59/obhod-re
 нет; после чистой установки служба выключена.
 
 Если роутер не может скачать комплект, перенесите архив из
-[релиза OpenWrt 0.1.19](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.20)
+[релиза OpenWrt 0.1.21](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.21)
 с ПК. [Инструкция переноса и установки](https://github.com/Ktoto59/obhod-source/blob/main/openwrt/README.md#установка).
 
 ## Первая настройка
@@ -88,6 +88,11 @@ AmneziaWG в текущем пакете OpenWrt не поддерживаетс
 - [Резервная копия](https://github.com/Ktoto59/obhod-source/blob/main/openwrt/README.md#резервная-копия).
 - [Удаление](https://github.com/Ktoto59/obhod-source/blob/main/openwrt/README.md#удаление).
 - [Разработка и сборка](https://github.com/Ktoto59/obhod-source/blob/main/openwrt/docs/DEVELOPMENT.md).
+
+## Изменения 0.1.21
+
+Подписки V2Ray по расписанию, постоянная база FakeIP, диагностика автовыбора
+и Bootstrap DoH. [Релиз 0.1.21](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.21).
 
 ## Изменения 0.1.20
 

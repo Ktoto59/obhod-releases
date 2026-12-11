@@ -1,29 +1,22 @@
 {
-  "version": "0.1.20",
-  "tag": "openwrt-v0.1.20",
-  "sourceCommit": "b104edd0880331c5d0439510660ba5cc352ad8e2",
-  "bundleSha256": "6c7503d7663bf317c43f3379346105833471d01b83641bfa7c2d352899935004",
-  "bundleUrl": "https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/720144325",
+  "version": "0.1.21",
+  "tag": "openwrt-v0.1.21",
+  "sourceCommit": "38ad3ebac5f4ff4c64132a40ea382a6371886528",
+  "bundleSha256": "5e19e93942bf138730afe47e9e1c33c77a54ec4ad0ed041c09b27c9016b6e43b",
+  "bundleUrl": "https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/867137060",
   "compatibleCoreVersion": "1.13.21-obhod.5",
   "tests": {
-    "node": 112,
-    "filterMigrationAndCore": 6,
-    "restartApkOpkg": 20,
-    "auditApk": 44,
-    "auditOpkg": 44,
-    "openwrtSystem": true,
-    "official19OfflineUpdater": true,
-    "appRollback19": true,
-    "luci": true,
+    "node": 113,
+    "apkUpgradeFrom": "0.1.20",
+    "ipkUpgradeFrom": "0.1.20",
     "nativeLuciLoaders": [
       "24.10.4",
       "25.12.6"
     ],
+    "stableCoreConfigChecks": 8,
+    "subscriptionsBothPlatforms": true,
     "reproduciblePackages": true,
     "sourceCI": true,
-    "hardwareTested": true,
-    "hardwareScope": "Two procd restarts on one ARM64 OpenWrt 25.12.5 router; DNS and HTTPS probes",
-    "publicAppAssetsVerified": true,
-    "publicPackageInstallUpdateRollback": true
+    "publicAppAssetsVerified": true
   }
 }

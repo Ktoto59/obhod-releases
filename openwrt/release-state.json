@@ -17,5 +17,7 @@
   ],
   "architecture": "all/noarch",
   "preparedAt": "2026-12-11T20:33:34.6525038Z",
-  "status": "prepared"
+  "status": "published-and-verified",
+  "releaseUrl": "https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.21",
+  "publicArtifactsVerified": 22
 }
