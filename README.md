@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/obhod-icon.svg" width="96" alt="Логотип Обхода">
+  <img src="assets/obhod-b4.svg" width="96" alt="Логотип Обхода">
 </p>
 
 # Обход — готовые версии
