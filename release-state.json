@@ -1,9 +1,9 @@
 {
-  "version": "0.18.1",
-  "tag": "v0.18.1",
+  "version": "0.19.0",
+  "tag": "v0.19.0",
   "sourceRepository": "Ktoto59/obhod-source",
-  "sourceCommit": "5fe8931b86b7830698d03295eac7ae0dac7e248f",
+  "sourceCommit": "01a8d01dabeee29c0c69b7198b34ca375266f9ac",
   "runtimeSourceRevision": "57276220a20679cad762c9644f6abdaf39ab7688",
   "runtimeSourceArchiveSha256": "3b38ce0abc2308cc0f1b489f452dab3956f9381aaabc351b8c3b89293fca6375",
-  "preparedAt": "2026-12-05T19:21:33.9876413Z"
+  "preparedAt": "2026-12-26T07:27:30.2283055Z"
 }
