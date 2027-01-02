@@ -1,13 +1,14 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
 # Release builder fills the pinned download URL and checksum in the online copy.
-BUNDLE_URL='https://github.com/Ktoto59/obhod-releases/releases/download/openwrt-v0.1.21/obhod-openwrt-0.1.21.tar.gz'
-BUNDLE_SHA256='5e19e93942bf138730afe47e9e1c33c77a54ec4ad0ed041c09b27c9016b6e43b'
-BUNDLE_API_URL='https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/867137060'
+BUNDLE_URL='https://github.com/Ktoto59/obhod-releases/releases/download/openwrt-v0.1.22/obhod-openwrt-0.1.22.tar.gz'
+BUNDLE_SHA256='45b40fe2734967a31dba3b378433ea9d2c977842c3827ab06f844359963b4966'
+BUNDLE_API_URL='https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/988403503'
 set -eu
 umask 077
 export LC_ALL=C
-version=0.1.21
+version=0.1.22
+backend_request=auto
 yes=0
 preset_choice=
 profile=auto
@@ -31,16 +32,18 @@ while [ "$#" -gt 0 ]; do
 	case "$1" in
 		--yes) yes=1 ;;
 		--check-only) check_only=1 ;;
+		--backend) [ "$#" -ge 2 ] || die 'После --backend укажите auto, native или sing-box.'; backend_request=$2; shift ;;
 		--profile) [ "$#" -ge 2 ] || die 'После --profile укажите auto, lite или full.'; profile=$2; shift ;;
 		--protocols) [ "$#" -ge 2 ] || die 'После --protocols укажите proxy, wireguard, all или none.'; protocols=$2; shift ;;
 		--presets) [ "$#" -ge 2 ] || die 'После --presets укажите recommended, minimal, none или ID через запятую.'; preset_choice=$2; shift ;;
-		--help) echo 'install.sh [--yes] [--check-only] [--profile auto|lite|full] [--protocols proxy|wireguard|all|none] [--presets recommended|minimal|none|id,id]'; exit 0 ;;
+		--help) echo 'install.sh [--yes] [--check-only] [--backend auto|native|sing-box] [--profile auto|lite|full] [--protocols proxy|wireguard|all|none] [--presets recommended|minimal|none|id,id]'; exit 0 ;;
 		*) die "Неизвестный параметр: $1" ;;
 	esac
 	shift
 done
 case "$profile" in auto|lite|full) ;; *) die 'Профиль: auto, lite или full.' ;; esac
 case "$protocols" in ''|proxy|wireguard|all|none) ;; *) die 'Протоколы: proxy, wireguard, all или none.' ;; esac
+case "$backend_request" in auto|native|sing-box) ;; *) die 'Ядро может быть auto, native или sing-box.' ;; esac
 profile_request=$profile
 [ "$(id -u)" = 0 ] || die 'Запустите установщик от root.'
 [ -f /etc/openwrt_release ] || die 'Требуется OpenWrt.'
@@ -74,7 +77,6 @@ fi
 core=sing-box; default_presets=recommended
 if [ "$profile" = lite ]; then core=sing-box-tiny; default_presets=minimal; fi
 printf 'Обход %s · OpenWrt %s · %s\n' "$version" "$DISTRIB_RELEASE" "$manager"
-printf 'Профиль: %s · %s\n' "$profile" "$core"
 printf 'ОЗУ: %s МБ, доступно %s МБ; накопитель: %s МБ; /tmp: %s МБ\n' "$((ram_total/1024))" "$((ram_available/1024))" "$((flash_free/1024))" "$((tmp_free/1024))"
 [ "$tmp_free" -ge 1024 ] || die 'Для подготовки комплекта требуется минимум 1 МБ в /tmp.'
 [ "$flash_free" -ge 2048 ] || die 'На накопителе осталось менее 2 МБ.'
@@ -95,7 +97,7 @@ if [ -n "$BUNDLE_URL" ] || [ ! -f "$directory/SHA256SUMS" ] || [ ! -f "$director
 	set --
 	[ "$yes" = 0 ] || set -- "$@" --yes
 	[ "$check_only" = 0 ] || set -- "$@" --check-only
-	set -- "$@" --profile "$profile_request"
+	set -- "$@" --profile "$profile_request" --backend "$backend_request"
 	[ -z "$protocols" ] || set -- "$@" --protocols "$protocols"
 	[ -z "$preset_choice" ] || set -- "$@" --presets "$preset_choice"
 	sh "$work/bundle/install.sh" "$@"
@@ -108,6 +110,30 @@ if [ "$manager" = apk ]; then
 else [ -f "obhod_$version-1_all.ipk" ] && [ -f "luci-app-obhod_$version-1_all.ipk" ] || die 'В комплекте нет IPK.'; fi
 . "$directory/package-lib.sh"
 planner="$directory/installer-plan.uc"
+
+# A previously saved profile has priority, including pre-selector versions.
+backend=$backend_request
+settings=/etc/obhod/settings.json
+if [ -e "$settings" ]; then
+	jsonfilter -i "$settings" -e '@' >/dev/null 2>&1 || die 'Не удалось прочитать профиль. Его ядро не изменено.'
+	prior=$(jsonfilter -i "$settings" -e '@.backend' 2>/dev/null || true)
+	prior=${prior:-sing-box}
+	[ "$backend" = auto ] || [ "$backend" = "$prior" ] || die 'Для смены ядра существующего профиля используйте раздел «Протоколы» в LuCI.'
+	backend=$prior
+elif [ "$backend" = auto ]; then
+	first=$(jsonfilter -i /etc/obhod/defaults.json -e '@.backend' 2>/dev/null || true)
+	backend=${first:-native}
+fi
+case "$backend" in native|sing-box) ;; *) die 'Неизвестное ядро в сохранённых настройках.' ;; esac
+if [ "$backend" = native ]; then
+	# An installed legacy package should not decide the new Native profile.
+	installed_core=
+	detect_core_platform
+	if [ "$profile_request" = auto ]; then
+		if [ "$ram_total" -lt 196608 ] && [ "$compat_arch" != mipsel_24kc ]; then profile=lite; else profile=full; fi
+	fi
+fi
+printf 'Выбор ядра: %s\n' "$backend"
 
 open_terminal() {
 	if [ -t 0 ]; then exec 4<&0
@@ -130,8 +156,21 @@ case "$protocols" in
 	proxy) if [ "$profile_request" = full ] || [ "$installed_core" = sing-box ]; then profile=full; core=sing-box
 		else profile=lite; core=sing-box-tiny; default_presets=minimal; fi ;;
 esac
-[ -z "$core" ] || [ -z "$installed_core" ] || [ "$installed_core" = "$core" ] || die 'Для смены установленного ядра выключите Обход и выберите протоколы в LuCI.'
-printf 'Выбранные протоколы: %s · ядро: %s\n' "$protocols" "${core:-выбор позже в LuCI}"
+need_native=0
+native_file=
+if [ "$backend" = native ]; then
+	core=
+	# There is no supported router variant for MIPSLE in this release.
+	if [ "$profile" = lite ] && [ "$compat_arch" = mipsel_24kc ] && [ "$profile_request" = auto ]; then
+		profile=full
+		echo 'Для этого процессора доступно только полное ядро Native.'
+	fi
+	if [ "$protocols" != none ] && [ ! -x /usr/bin/obhod-core ]; then need_native=1; fi
+	[ "$protocols" = none ] || [ "$need_native" = 1 ] || echo 'Установленное ядро Native сохраняется. Сборку можно изменить в LuCI.'
+else
+	[ -z "$core" ] || [ -z "$installed_core" ] || [ "$installed_core" = "$core" ] || die 'Для смены установленного ядра выключите Обход и выберите протоколы в LuCI.'
+fi
+printf 'Выбранные протоколы: %s · профиль: %s\n' "$protocols" "$profile"
 
 if [ "$profile" = lite ]; then echo 'Облегчённое ядро: VLESS/Reality поддерживается; для WireGuard нужен профиль full.'; fi
 if [ -z "$preset_choice" ]; then
@@ -184,6 +223,14 @@ work=$(mktemp -d /tmp/obhod-install.XXXXXX) || die 'Не удалось созд
 compat_catalog="$directory/core-catalog.json"
 compat_selector="$directory/core-select.uc"
 select_compat_core
+if [ "$need_native" = 1 ]; then
+	. "$directory/native-package.sh"
+	native_catalog="$directory/native-packages.tsv"
+	native_local="$directory"
+	native_variant=full
+	[ "$profile" != lite ] || native_variant=router
+	select_native_package "$native_variant"
+fi
 dependencies="firewall4 kmod-tun kmod-nft-tproxy kmod-nft-queue ca-bundle uclient-fetch curl jshn jsonfilter rpcd rpcd-mod-file ucode ucode-mod-fs ucode-mod-socket luci-base"
 if [ "$compat" = 1 ]; then
 	dependencies="$dependencies kmod-inet-diag libc"
@@ -198,9 +245,14 @@ else
 fi
 resolve_sizes $dependencies
 [ "$compat" = 0 ] || { installed_bytes=$((installed_bytes+compat_plan_installed)); download_bytes=$((download_bytes+compat_plan_download)); }
+[ "$need_native" = 0 ] || { installed_bytes=$((installed_bytes+native_installed_bytes)); download_bytes=$((download_bytes+native_bytes)); }
 check_budget
 [ "$check_only" = 0 ] || { echo 'Проверка пройдена. Пакеты и настройки не изменялись; обновлены индексы в /tmp.'; exit 0; }
-if [ "$compat" = 1 ]; then
+# Verify a local or downloadable Native package before changing any packages.
+if [ "$need_native" = 1 ] && { [ -f "$native_local/$native_asset" ] || command -v uclient-fetch >/dev/null 2>&1; }; then
+	prepare_native_package
+fi
+if [ "$compat" = 1 ] || [ "$need_native" = 1 ]; then
 	mkdir -p /var/lock
 	mkdir /var/lock/obhod-core.lock 2>/dev/null || die 'Установка ядра уже выполняется.'
 	if ! mkdir /var/lock/obhod-apply.lock 2>/dev/null; then rmdir /var/lock/obhod-core.lock; die 'Другая операция Обхода ещё выполняется.'; fi
@@ -214,11 +266,17 @@ fi
 echo 'Устанавливаем зависимости из репозиториев OpenWrt…'
 if [ "$manager" = apk ]; then
 	apk add $dependencies || die 'Не удалось установить зависимости.'
-	[ "$compat" = 0 ] || install_compat_core
-	apk --no-network add --allow-untrusted "./obhod-$version-r1.apk" "./luci-app-obhod-$version-r1.apk" || die 'Не удалось установить Обход.'
 else
 	opkg install $dependencies || die 'Не удалось установить зависимости.'
-	[ "$compat" = 0 ] || install_compat_core
+fi
+[ "$compat" = 0 ] || install_compat_core
+if [ "$need_native" = 1 ]; then
+	[ -n "$native_file" ] || prepare_native_package
+	install_native_package
+fi
+if [ "$manager" = apk ]; then
+	apk --no-network add --allow-untrusted "./obhod-$version-r1.apk" "./luci-app-obhod-$version-r1.apk" || die 'Не удалось установить Обход.'
+else
 	opkg install "./obhod_$version-1_all.ipk" "./luci-app-obhod_$version-1_all.ipk" || die 'Не удалось установить Обход.'
 fi
 if [ ! -s /etc/obhod/settings.json ]; then
@@ -227,7 +285,7 @@ if [ ! -s /etc/obhod/settings.json ]; then
 		# OpenWrt's jshn library reads optional unset variables internally.
 		set +u
 		. /usr/share/libubox/jshn.sh
-		json_init; json_add_int version 1; json_add_array presetIds
+		json_init; json_add_int version 1; json_add_string backend "$backend"; json_add_array presetIds
 		for id in $(printf '%s' "$ids" | tr ',' ' '); do json_add_string '' "$id"; done
 		json_close_array
 		defaults=$(mktemp /etc/obhod/defaults.XXXXXX) || exit 1

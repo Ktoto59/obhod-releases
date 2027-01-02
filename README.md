@@ -14,10 +14,21 @@
 
 | Windows | OpenWrt |
 | --- | --- |
-| **[Скачать установщик Windows](https://github.com/Ktoto59/obhod-releases/releases/latest)** | **[Скачать комплект OpenWrt](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.21)** |
+| **[Скачать установщик Windows](https://github.com/Ktoto59/obhod-releases/releases/latest)** | **[Скачать комплект OpenWrt](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.22)** |
 | Windows 10/11, x64 | OpenWrt 24.10 / 25.12 |
-| Файл `Obhod-Setup-<версия>.exe` в разделе Assets | Онлайн-установщик или комплект `.tar.gz` |
+| Установщик или переносимая версия x64 | Онлайн-установщик или комплект `.tar.gz` |
 | [Установить на компьютер](#windows-установка-и-первый-запуск) | [Установить на роутер](#openwrt-установка-и-первый-запуск) |
+
+[Windows 0.20.0](https://github.com/Ktoto59/obhod-releases/releases/tag/v0.20.0)
+и [OpenWrt 0.1.22](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.22)
+выбирают **Obhod Native 0.2.0-exp.8** для новых профилей. Ядро пока экспериментальное.
+Обновление сохраняет выбор. Если в старом профиле такого поля нет, он продолжит
+работать через sing-box.
+
+Чтобы [сменить ядро](https://github.com/Ktoto59/obhod-source/blob/main/docs/native-core/INTEGRATION.md),
+выключите сервис и откройте **Настройки → Ядро** в Windows или
+**Службы → Обход → Протоколы → Сетевое ядро** в LuCI. Сохраните выбор и включите сервис.
+Файлы Windows без подписи Authenticode. Перед запуском сверьте SHA-256 с `SHA256SUMS` из выпуска.
 
 **Latest — канал Windows.** Сборки OpenWrt публикуются отдельно с тегами
 `openwrt-v…`. Состав изменений и файлы каждой
@@ -121,7 +132,8 @@ wget -O /tmp/obhod-install.sh https://raw.githubusercontent.com/Ktoto59/obhod-re
 ```
 
 3. Выберите ядро и начальные списки. Для прокси доступно облегчённое ядро,
-   для WireGuard требуется полное. Установку ядра можно отложить до настройки LuCI.
+   для WireGuard требуется полное. На MIPSLE доступен только полный вариант Native.
+   Установку ядра можно отложить до настройки LuCI.
 4. Откройте **LuCI → Службы → Обход**. Если меню не появилось, обновите страницу.
 5. Во вкладке **Подключения → Добавить подключения** вставьте свои параметры:
    ссылку, подписку или текст WireGuard `.conf`. Выберите основной сервер.
