@@ -1,9 +1,9 @@
 {
-  "version": "0.1.22",
-  "tag": "openwrt-v0.1.22",
-  "sourceCommit": "651c934bce41a3a2d93a72083a725f91ff1c9eb0",
-  "bundleSha256": "45b40fe2734967a31dba3b378433ea9d2c977842c3827ab06f844359963b4966",
-  "bundleUrl": "https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/988403503",
+  "version": "0.1.23",
+  "tag": "openwrt-v0.1.23",
+  "sourceCommit": "be421925ca3204e01b3e764a903b89b57893078e",
+  "bundleSha256": "c51df703e3e5b9f891fd7e9d417d485a55df8329c92d88c8fb7762977d9c11f4",
+  "bundleUrl": "https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/988681370",
   "compatibleCoreVersion": "1.13.21-obhod.5",
   "nativeBuild": "0.2.0-exp.8",
   "nativeCatalogSha256": "757e1e7759625f50bba120879b3beb7f56fde11951d05ac1ceb77b91989f4478"

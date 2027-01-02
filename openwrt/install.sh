@@ -1,13 +1,13 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
 # Release builder fills the pinned download URL and checksum in the online copy.
-BUNDLE_URL='https://github.com/Ktoto59/obhod-releases/releases/download/openwrt-v0.1.22/obhod-openwrt-0.1.22.tar.gz'
-BUNDLE_SHA256='45b40fe2734967a31dba3b378433ea9d2c977842c3827ab06f844359963b4966'
-BUNDLE_API_URL='https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/988403503'
+BUNDLE_URL='https://github.com/Ktoto59/obhod-releases/releases/download/openwrt-v0.1.23/obhod-openwrt-0.1.23.tar.gz'
+BUNDLE_SHA256='c51df703e3e5b9f891fd7e9d417d485a55df8329c92d88c8fb7762977d9c11f4'
+BUNDLE_API_URL='https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/988681370'
 set -eu
 umask 077
 export LC_ALL=C
-version=0.1.22
+version=0.1.23
 backend_request=auto
 yes=0
 preset_choice=

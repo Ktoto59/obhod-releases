@@ -14,20 +14,20 @@
 
 | Windows | OpenWrt |
 | --- | --- |
-| **[Скачать установщик Windows](https://github.com/Ktoto59/obhod-releases/releases/latest)** | **[Скачать комплект OpenWrt](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.22)** |
+| **[Скачать установщик Windows](https://github.com/Ktoto59/obhod-releases/releases/latest)** | **[Скачать комплект OpenWrt](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.23)** |
 | Windows 10/11, x64 | OpenWrt 24.10 / 25.12 |
 | Установщик или переносимая версия x64 | Онлайн-установщик или комплект `.tar.gz` |
 | [Установить на компьютер](#windows-установка-и-первый-запуск) | [Установить на роутер](#openwrt-установка-и-первый-запуск) |
 
-[Windows 0.20.0](https://github.com/Ktoto59/obhod-releases/releases/tag/v0.20.0)
-и [OpenWrt 0.1.22](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.22)
+[Windows 0.20.1](https://github.com/Ktoto59/obhod-releases/releases/tag/v0.20.1)
+и [OpenWrt 0.1.23](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.23)
 выбирают **Obhod Native 0.2.0-exp.8** для новых профилей. Ядро пока экспериментальное.
 Обновление сохраняет выбор. Если в старом профиле такого поля нет, он продолжит
 работать через sing-box.
 
 Чтобы [сменить ядро](https://github.com/Ktoto59/obhod-source/blob/main/docs/native-core/INTEGRATION.md),
 выключите сервис и откройте **Настройки → Ядро** в Windows или
-**Службы → Обход → Протоколы → Сетевое ядро** в LuCI. Сохраните выбор и включите сервис.
+**Службы → Обход → Протоколы → Сетевое ядро** в LuCI. Выберите ядро в списке **Использовать**. В Windows выбор сохраняется сразу, в LuCI нажмите **Сохранить**. Включите сервис.
 Файлы Windows без подписи Authenticode. Перед запуском сверьте SHA-256 с `SHA256SUMS` из выпуска.
 
 **Latest — канал Windows.** Сборки OpenWrt публикуются отдельно с тегами

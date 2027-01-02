@@ -41,7 +41,7 @@ wget -O /tmp/obhod-install.sh https://raw.githubusercontent.com/Ktoto59/obhod-re
 нет; после чистой установки служба выключена.
 
 Если роутер не может скачать комплект, перенесите архив из
-[релиза OpenWrt 0.1.22](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.22)
+[релиза OpenWrt 0.1.23](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.23)
 с ПК. [Инструкция переноса и установки](https://github.com/Ktoto59/obhod-source/blob/main/openwrt/README.md#установка).
 
 При первой установке по умолчанию выбран **Obhod Native**. Для явного выбора
@@ -99,6 +99,16 @@ AmneziaWG в текущем пакете OpenWrt не поддерживаетс
 - [Резервная копия](https://github.com/Ktoto59/obhod-source/blob/main/openwrt/README.md#резервная-копия).
 - [Удаление](https://github.com/Ktoto59/obhod-source/blob/main/openwrt/README.md#удаление).
 - [Разработка и сборка](https://github.com/Ktoto59/obhod-source/blob/main/openwrt/docs/DEVELOPMENT.md).
+
+## Изменения 0.1.23
+
+На вкладке **Протоколы** один список для Native, sing-box и доступных сборок.
+На вкладке **Обзор** кнопка **Обновить состояние** при включённой службе
+запускает проверку DNS, перехвата трафика и подключения.
+После обновления перезагрузите страницу LuCI.
+
+[Релиз 0.1.23](https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.23)
+и [результаты проверки](https://github.com/Ktoto59/obhod-releases/releases/download/openwrt-v0.1.23/VALIDATION.md).
 
 ## Изменения 0.1.22
 

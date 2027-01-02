@@ -14,7 +14,7 @@
   "preserveExistingChoice": true,
   "existingProfileWithoutBackend": "sing-box",
   "preparedAt": "2027-01-02T09:05:41Z",
-  "status": "prepared",
+  "status": "published-and-verified",
   "sourceArchive": "obhod-openwrt-0.1.23-source.tar.gz",
   "sourceArchiveSha256": "90cb6c66248987b1fc53344b3f0a056d9aa3e686ef0f4c2614639a7df96659ac",
   "baseRelease": "openwrt-v0.1.22",
@@ -32,5 +32,8 @@
     "ipk"
   ],
   "architecture": "all/noarch",
-  "releaseUrl": "https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.23"
+  "releaseUrl": "https://github.com/Ktoto59/obhod-releases/releases/tag/openwrt-v0.1.23",
+  "publicArtifactsVerified": 40,
+  "publishedAt": "2027-01-02T09:07:51Z",
+  "bundleUrl": "https://api.github.com/repos/Ktoto59/obhod-releases/releases/assets/988681370"
 }

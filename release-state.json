@@ -14,11 +14,13 @@
   "preserveExistingChoice": true,
   "existingProfileWithoutBackend": "sing-box",
   "preparedAt": "2027-01-02T09:05:40Z",
-  "status": "prepared",
+  "status": "published-and-verified",
   "runtimeSourceRevision": "57276220a20679cad762c9644f6abdaf39ab7688",
   "runtimeSourceArchiveSha256": "3b38ce0abc2308cc0f1b489f452dab3956f9381aaabc351b8c3b89293fca6375",
   "sourceArchive": "obhod-clients-0.20.1-source.tar.gz",
   "sourceArchiveSha256": "558a2140098ae2fae0a2ae10048176c3fe8fda18b3c7829fe73046f977aed3c0",
   "signing": "unsigned",
-  "releaseUrl": "https://github.com/Ktoto59/obhod-releases/releases/tag/v0.20.1"
+  "releaseUrl": "https://github.com/Ktoto59/obhod-releases/releases/tag/v0.20.1",
+  "publicArtifactsVerified": 13,
+  "publishedAt": "2027-01-02T09:07:54Z"
 }
