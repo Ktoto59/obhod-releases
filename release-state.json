@@ -1,9 +1,23 @@
 {
-  "version": "0.19.0",
-  "tag": "v0.19.0",
+  "version": "0.20.0",
+  "tag": "v0.20.0",
   "sourceRepository": "Ktoto59/obhod-source",
-  "sourceCommit": "01a8d01dabeee29c0c69b7198b34ca375266f9ac",
+  "sourceCommit": "651c934bce41a3a2d93a72083a725f91ff1c9eb0",
+  "sourceTag": "v0.20.0",
+  "buildCommit": "6538ecaace613574365c2bb83fc3d5dd29d80903",
+  "packagingCommit": "b955d2f5ea990ac6fc86440da7bc9100f0b7cfbe",
+  "nativeBuild": "0.2.0-exp.8",
+  "nativeSourceRevision": "d2d229a30c9a3e3f952e05171dbf9b50e93fbc15",
+  "nativeSourceTree": "d609890b3bc9a44d6349ceef7354558e63679da9",
+  "nativeSourceArchiveSha256": "e43213e39d6271d08506029b40f5f348972bf73754f303db764570de675b409f",
+  "defaultNewProfile": "native",
+  "preserveExistingChoice": true,
+  "existingProfileWithoutBackend": "sing-box",
+  "preparedAt": "2027-01-02T07:57:01Z",
+  "status": "prepared",
   "runtimeSourceRevision": "57276220a20679cad762c9644f6abdaf39ab7688",
   "runtimeSourceArchiveSha256": "3b38ce0abc2308cc0f1b489f452dab3956f9381aaabc351b8c3b89293fca6375",
-  "preparedAt": "2026-12-26T07:27:30.2283055Z"
+  "sourceArchive": "obhod-clients-0.2.0-experimental-source.tar.gz",
+  "sourceArchiveSha256": "b06d595501424c08bdfea13c077d55a29b9067e2bb2897f39e09dc166aff3b12",
+  "signing": "unsigned"
 }
